@@ -44,11 +44,6 @@ test_that("file extension empty", {
   testthat::expect_equal(file_extension("example"), NULL)
 })
 
-test_that("file name", {
-  testthat::expect_equal(file_name("example.csv"), "example")
-  testthat::expect_equal(file_name("example.json"), "example")
-})
-
 test_that("arctos_response parses JSON regardless of content-type spelling", {
   response <- arctos_response(200, "application/json; charset=utf-8", "Thu, 26 Sep 2024 01:58:51 GMT", '{"recordsTotal": 3}')
   testthat::expect_equal(response$content$recordsTotal, 3)

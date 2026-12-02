@@ -32,27 +32,42 @@ test_that("save_response_csv can skip the metadata file", {
   testthat::expect_false(file.exists("canis.json"))
 })
 
-test_that("expanded save writes one CSV per nested table and refuses to overwrite", {
-  old_wd <- setwd(new_temp_dir())
-  on.exit(setwd(old_wd), add = TRUE)
-  records <- Records$new(
-    data.frame(guid = c("a", "b"), parts = c('[{"part":"skin"}]', '[{"part":"skull"},{"part":"tail"}]')),
-    "tbl"
-  )
-  records$expand_col("parts")
+test_that("save_response_csv writes tables nested and reads back the same", {
+  local_mocked_bindings(perform_request = function(...) fixture_response("test_request_with_cols"))
+  path <- file.path(new_temp_dir(), "wolves.csv")
 
-  records$save_nested_csvs("out")
+  query <- get_records(guid_prefix = "MSB:Mamm", api_key = "KEY",
+                       columns = list("guid", "parts", "partdetail"))
+  save_response_csv(query, path, with_metadata = FALSE)
 
-  testthat::expect_setequal(list.files("out"), c("out.csv", "out_a-parts.csv", "out_b-parts.csv"))
-  testthat::expect_equal(read.csv("out/out_b-parts.csv")$part, c("skull", "tail"))
-  testthat::expect_error(records$save_nested_csvs("out"), "Directory already exists")
+  header <- names(read.csv(path, check.names = FALSE))
+  testthat::expect_true(all(c("partdetail.part_name", "partdetail.condition") %in% header))
+  testthat::expect_false("partdetail" %in% header)
+
+  expand_column(query, "partdetail")
+  expected <- response_data(query)
+  df <- import_csv(path)
+  testthat::expect_equal(df$guid, expected$guid)
+  for (i in seq_len(nrow(df))) {
+    testthat::expect_equal(df$partdetail[[i]]$part_name, expected$partdetail[[i]]$part_name)
+  }
+})
+
+test_that("save_response_csv can write tables as the JSON Arctos sent", {
+  local_mocked_bindings(perform_request = function(...) fixture_response("test_request_with_cols"))
+  path <- file.path(new_temp_dir(), "wolves.csv")
+
+  query <- get_records(guid_prefix = "MSB:Mamm", api_key = "KEY",
+                       columns = list("guid", "parts", "partdetail"))
+  save_response_csv(query, path, expand_json = FALSE, with_metadata = FALSE)
+
+  testthat::expect_true(all(startsWith(read.csv(path)$partdetail, "[")))
 })
 
 test_that("saving or expanding empty records errors", {
   records <- Records$new(NULL, "tbl")
 
-  testthat::expect_error(records$save_flat_csv(tempfile()), "No data to export")
-  testthat::expect_error(records$save_nested_csvs(tempfile()), "No data to export")
+  testthat::expect_error(records$save_csv(tempfile()), "No data to export")
   testthat::expect_error(records$expand_col("parts"), "No data to expand")
 })
 

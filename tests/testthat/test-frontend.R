@@ -240,7 +240,7 @@ test_that("re-expand cols after write", {
   setwd(tmp)
 
   with_mocked_bindings(
-    save_response_csv(query, "save_csv_test", expanded=TRUE),
+    save_response_csv(query, "save_csv_test"),
     write_csv = function(...) {}
   )
 
@@ -264,8 +264,10 @@ test_that("regression: saving to CSV fails after expanding a column and then req
   testthat::expect_equal(records$df$parts[[5]]$part, "skine")
 
   csv <- tempfile(fileext = ".csv")
-  records$save_flat_csv(csv)
+  records$save_csv(csv, expand_json = FALSE)
   testthat::expect_equal(read.csv(csv)$parts, sprintf('[{"part":"skin%s"}]', c("a", "b", "c", "d", "e")))
+  records$save_csv(csv)
+  testthat::expect_equal(import_csv(csv)$parts[[5]]$part, "skine")
   testthat::expect_s3_class(records$df$parts[[1]], "data.frame")
 })
 

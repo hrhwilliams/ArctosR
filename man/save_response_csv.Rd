@@ -4,18 +4,18 @@
 \alias{save_response_csv}
 \title{save_response_csv}
 \usage{
-save_response_csv(query, filename, expanded = FALSE, with_metadata = TRUE)
+save_response_csv(query, filename, expand_json = TRUE, with_metadata = TRUE)
 }
 \arguments{
 \item{query}{The query object to be saved}
 
 \item{filename}{(character) Name of the file to be saved.}
 
-\item{expanded}{(logical) Setting this option to TRUE will create a folder
-of CSVs representing hierarchical data. See details.}
+\item{expand_json}{(logical) When true, expand JSON-valued columns with tables
+into nested tables within the CSV.}
 
 \item{with_metadata}{Whether to save the metadata of the response as a JSON
-file along side the CSV or folder of CSVs.}
+file along side the CSV.}
 }
 \value{
 Nothing.
@@ -23,11 +23,6 @@ Nothing.
 \description{
 Save the records inside the query object as a CSV file, optionally alongside
 metadata relating to the requests made to download the data.
-}
-\details{
-Some columns from Arctos are themselves tables, so to accurately represent
-the structure of the data, these inner tables can be saved as separate
-CSVs that are named according to which record they belong.
 }
 \examples{
 library(ArctosR)

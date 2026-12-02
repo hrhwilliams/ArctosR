@@ -71,7 +71,7 @@ to increase the record count, or to add columns.
 \if{latex}{\out{\hypertarget{method-Query-save_records_csv}{}}}
 \subsection{Method \code{save_records_csv()}}{
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Query$save_records_csv(file_path, expanded = FALSE)}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Query$save_records_csv(file_path, expand_json = TRUE)}\if{html}{\out{</div>}}
 }
 
 }

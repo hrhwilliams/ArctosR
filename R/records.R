@@ -36,8 +36,13 @@ Records <- R6::R6Class("Records",
       private$refresh()
     },
 
-    #' @description Writes the data in the response object to a CSV file.
-    save_flat_csv = function(file_path) {
+    #' @description Writes the records to a CSV file. Every column of JSON
+    #' tables is written in the nested layout \code{\link{import_csv}} reads,
+    #' unless `expand_json` is FALSE, which writes the JSON directly.
+    #'
+    #' @param file_path (`string`)
+    #' @param expand_json (`logical`)
+    save_csv = function(file_path, expand_json = TRUE) {
       file_ext <- file_extension(file_path)
       if (is.null(file_ext) || tolower(file_ext) != "csv") {
         file_path <- paste(file_path, "csv", sep = ".")
@@ -47,43 +52,8 @@ Records <- R6::R6Class("Records",
         stop("No data to export.")
       }
 
-      write_csv(private$raw, file_path)
-    },
-    save_nested_csvs = function(file_path) {
-      if (is.null(self$df)) {
-        stop("No data to export.")
-      }
-
-      if (dir.exists(file_path)) {
-        stop("Directory already exists")
-      }
-
-      old_wd <- getwd()
-      on.exit(setwd(old_wd))
-
-      dir.create(file_path)
-      setwd(file_path)
-
-      recursive_write <- function(df, col_name_path) {
-        col_types <- sapply(df, class)
-        list_cols <- which(col_types == "list")
-        exclude <- names(df) %in% names(list_cols)
-        write_csv(df[!exclude], sprintf("%s.csv", encode_win_filename(col_name_path)))
-
-        for (col in names(list_cols)) {
-          for (row in 1:nrow(df)) {
-            if (is.null(df[[col]][[row]])) {
-              next
-            }
-            recursive_write(df[[col]][[row]], sprintf(
-              "%s_%s-%s", encode_win_filename(col_name_path),
-              encode_win_filename(df[[1]][[row]]), col
-            ))
-          }
-        }
-      }
-
-      recursive_write(self$df, file_path)
+      lines <- if (expand_json) to_csv_layout(parse_json_tables(private$raw))$lines else private$raw
+      write_csv(lines, file_path, row.names = FALSE, na = "")
     },
 
     #' @description Expand a column of nested JSON tables in the response to a

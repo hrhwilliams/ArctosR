@@ -12,8 +12,7 @@ set of query and result parameters
 \itemize{
 \item \href{#method-Records-new}{\code{Records$new()}}
 \item \href{#method-Records-append}{\code{Records$append()}}
-\item \href{#method-Records-save_flat_csv}{\code{Records$save_flat_csv()}}
-\item \href{#method-Records-save_nested_csvs}{\code{Records$save_nested_csvs()}}
+\item \href{#method-Records-save_csv}{\code{Records$save_csv()}}
 \item \href{#method-Records-expand_col}{\code{Records$expand_col()}}
 \item \href{#method-Records-clone}{\code{Records$clone()}}
 }
@@ -37,23 +36,25 @@ set of query and result parameters
 
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Records-save_flat_csv"></a>}}
-\if{latex}{\out{\hypertarget{method-Records-save_flat_csv}{}}}
-\subsection{Method \code{save_flat_csv()}}{
-Writes the data in the response object to a CSV file.
+\if{html}{\out{<a id="method-Records-save_csv"></a>}}
+\if{latex}{\out{\hypertarget{method-Records-save_csv}{}}}
+\subsection{Method \code{save_csv()}}{
+Writes the records to a CSV file. Every column of JSON
+tables is written in the nested layout \code{\link{import_csv}} reads,
+unless \code{expand_json} is FALSE, which writes the JSON directly.
 \subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Records$save_flat_csv(file_path)}\if{html}{\out{</div>}}
+\if{html}{\out{<div class="r">}}\preformatted{Records$save_csv(file_path, expand_json = TRUE)}\if{html}{\out{</div>}}
 }
 
-}
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Records-save_nested_csvs"></a>}}
-\if{latex}{\out{\hypertarget{method-Records-save_nested_csvs}{}}}
-\subsection{Method \code{save_nested_csvs()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Records$save_nested_csvs(file_path)}\if{html}{\out{</div>}}
-}
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{file_path}}{(\code{string})}
 
+\item{\code{expand_json}}{(\code{logical})}
+}
+\if{html}{\out{</div>}}
+}
 }
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Records-expand_col"></a>}}

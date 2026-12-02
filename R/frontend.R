@@ -558,7 +558,7 @@ read_response_rds <- function(filename) {
 #' metadata relating to the requests made to download the data.
 #'
 #' @usage
-#' save_response_csv(query, filename, expanded = FALSE, with_metadata = TRUE)
+#' save_response_csv(query, filename, expand_json = TRUE, with_metadata = TRUE)
 #'
 #' @examples
 #' library(ArctosR)
@@ -581,24 +581,42 @@ read_response_rds <- function(filename) {
 #'
 #' @param query The query object to be saved
 #' @param filename (character) Name of the file to be saved.
-#' @param expanded (logical) Setting this option to TRUE will create a folder
-#' of CSVs representing hierarchical data. See details.
+#' @param expand_json (logical) When true, expand JSON-valued columns with tables
+#' into nested tables within the CSV.
 #' @param with_metadata Whether to save the metadata of the response as a JSON
-#' file along side the CSV or folder of CSVs.
-#'
-#' @details
-#' Some columns from Arctos are themselves tables, so to accurately represent
-#' the structure of the data, these inner tables can be saved as separate
-#' CSVs that are named according to which record they belong.
+#' file along side the CSV.
 #'
 #'
 #' @returns Nothing.
 #'
 #' @export
-save_response_csv <- function(query, filename, expanded = FALSE, with_metadata = TRUE) {
-  query$save_records_csv(filename, expanded = expanded)
+save_response_csv <- function(query, filename, expand_json = TRUE, with_metadata = TRUE) {
+  query$save_records_csv(filename, expand_json = expand_json)
 
   if (with_metadata) {
     query$save_metadata_json(filename)
   }
+}
+
+
+
+#' @title Read records from a CSV
+#'
+#' @description
+#' Reads a CSV written by \code{\link{save_response_csv}} or downloaded from the
+#' Arctos reciprocal relationship portal
+#' (<https://arctos-tpt-portal.netlify.app/>) into a data frame.
+#'
+#' @usage import_csv(file)
+#'
+#' @param file (character) File path to the CSV.
+#'
+#' @returns
+#' A data frame (with potentially nested data frames)
+#'
+#' @export
+import_csv <- function(file) {
+  lines <- read.csv(file, colClasses = "character", na.strings = "", check.names = FALSE, encoding = "UTF-8")
+  lines[] <- lapply(lines, type.convert, as.is = TRUE)
+  from_csv_layout(lines, rep(1L, nrow(lines)), 1L)[[1]]
 }

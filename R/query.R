@@ -79,12 +79,8 @@ Query <- R6::R6Class("Query",
         file = file_path
       )
     },
-    save_records_csv = function(file_path, expanded = FALSE) {
-      if (!expanded) {
-        private$records$save_flat_csv(file_path)
-      } else {
-        private$records$save_nested_csvs(file_path)
-      }
+    save_records_csv = function(file_path, expand_json = TRUE) {
+      private$records$save_csv(file_path, expand_json = expand_json)
     },
     expand_col = function(column_name) {
       private$records$expand_col(column_name)
