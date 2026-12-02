@@ -29,3 +29,11 @@
   modeling
 * Fix saving to CSV failing after expanding a column and then requesting more
   records
+
+# ArctosR 0.2.0
+
+* Add `import_csv` for importing data from the Arctos reciprocal relationship
+  portal
+* CSVs now save in the same format as the portal. The new parameter `expand_json`
+  to `save_response_csv`, which is true by default, allows users to toggle whether
+  JSON-valued columns are saved as text or expanded into nested tables
