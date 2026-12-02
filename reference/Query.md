@@ -71,7 +71,7 @@ increase the record count, or to add columns.
 
 #### Usage
 
-    Query$save_records_csv(file_path, expanded = FALSE)
+    Query$save_records_csv(file_path, expand_json = TRUE)
 
 ------------------------------------------------------------------------
 

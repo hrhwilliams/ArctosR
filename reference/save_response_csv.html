@@ -9,7 +9,7 @@ metadata relating to the requests made to download the data."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ArctosR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,7 @@ metadata relating to the requests made to download the data."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>save_response_csv</h1>
-      <small class="dont-index">Source: <a href="https://github.com/hrhwilliams/arctosr/blob/v0.1.4/R/frontend.R" class="external-link"><code>R/frontend.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/hrhwilliams/arctosr/blob/main/R/frontend.R" class="external-link"><code>R/frontend.R</code></a></small>
       <div class="d-none name"><code>save_response_csv.Rd</code></div>
     </div>
 
@@ -57,7 +57,7 @@ metadata relating to the requests made to download the data.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">save_response_csv</span><span class="op">(</span><span class="va">query</span>, <span class="va">filename</span>, expanded <span class="op">=</span> <span class="cn">FALSE</span>, with_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">save_response_csv</span><span class="op">(</span><span class="va">query</span>, <span class="va">filename</span>, expand_json <span class="op">=</span> <span class="cn">TRUE</span>, with_metadata <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -72,25 +72,19 @@ metadata relating to the requests made to download the data.</p>
 <dd><p>(character) Name of the file to be saved.</p></dd>
 
 
-<dt id="arg-expanded">expanded<a class="anchor" aria-label="anchor" href="#arg-expanded"></a></dt>
-<dd><p>(logical) Setting this option to TRUE will create a folder
-of CSVs representing hierarchical data. See details.</p></dd>
+<dt id="arg-expand-json">expand_json<a class="anchor" aria-label="anchor" href="#arg-expand-json"></a></dt>
+<dd><p>(logical) When true, expand JSON-valued columns with tables
+into nested tables within the CSV.</p></dd>
 
 
 <dt id="arg-with-metadata">with_metadata<a class="anchor" aria-label="anchor" href="#arg-with-metadata"></a></dt>
 <dd><p>Whether to save the metadata of the response as a JSON
-file along side the CSV or folder of CSVs.</p></dd>
+file along side the CSV.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Nothing.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Some columns from Arctos are themselves tables, so to accurately represent
-the structure of the data, these inner tables can be saved as separate
-CSVs that are named according to which record they belong.</p>
     </div>
 
     <div class="section level2">

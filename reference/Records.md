@@ -11,9 +11,7 @@ query and result parameters
 
 - [`Records$append()`](#method-Records-append)
 
-- [`Records$save_flat_csv()`](#method-Records-save_flat_csv)
-
-- [`Records$save_nested_csvs()`](#method-Records-save_nested_csvs)
+- [`Records$save_csv()`](#method-Records-save_csv)
 
 - [`Records$expand_col()`](#method-Records-expand_col)
 
@@ -37,21 +35,26 @@ query and result parameters
 
 ------------------------------------------------------------------------
 
-### Method `save_flat_csv()`
+### Method `save_csv()`
 
-Writes the data in the response object to a CSV file.
-
-#### Usage
-
-    Records$save_flat_csv(file_path)
-
-------------------------------------------------------------------------
-
-### Method `save_nested_csvs()`
+Writes the records to a CSV file. Every column of JSON tables is written
+in the nested layout
+[`import_csv`](https://hrhwilliams.github.io/ArctosR/reference/import_csv.md)
+reads, unless `expand_json` is FALSE, which writes the JSON directly.
 
 #### Usage
 
-    Records$save_nested_csvs(file_path)
+    Records$save_csv(file_path, expand_json = TRUE)
+
+#### Arguments
+
+- `file_path`:
+
+  (`string`)
+
+- `expand_json`:
+
+  (`logical`)
 
 ------------------------------------------------------------------------
 

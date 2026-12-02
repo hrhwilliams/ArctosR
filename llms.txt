@@ -200,6 +200,8 @@ A complete history of commits can be accessed
   : Get the first URL in a completed query
 - [`get_result_parameters()`](https://hrhwilliams.github.io/ArctosR/reference/get_result_parameters.md)
   : Get parameters to define valid results in queries
+- [`import_csv()`](https://hrhwilliams.github.io/ArctosR/reference/import_csv.md)
+  : Read records from a CSV
 - [`read_response_rds()`](https://hrhwilliams.github.io/ArctosR/reference/read_response_rds.md)
   : Read query records previously saved as an RDS file
 - [`response_data()`](https://hrhwilliams.github.io/ArctosR/reference/response_data.md)

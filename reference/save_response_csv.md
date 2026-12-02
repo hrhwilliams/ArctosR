@@ -6,7 +6,7 @@ alongside metadata relating to the requests made to download the data.
 ## Usage
 
 ``` r
-save_response_csv(query, filename, expanded = FALSE, with_metadata = TRUE)
+save_response_csv(query, filename, expand_json = TRUE, with_metadata = TRUE)
 ```
 
 ## Arguments
@@ -19,25 +19,19 @@ save_response_csv(query, filename, expanded = FALSE, with_metadata = TRUE)
 
   (character) Name of the file to be saved.
 
-- expanded:
+- expand_json:
 
-  (logical) Setting this option to TRUE will create a folder of CSVs
-  representing hierarchical data. See details.
+  (logical) When true, expand JSON-valued columns with tables into
+  nested tables within the CSV.
 
 - with_metadata:
 
   Whether to save the metadata of the response as a JSON file along side
-  the CSV or folder of CSVs.
+  the CSV.
 
 ## Value
 
 Nothing.
-
-## Details
-
-Some columns from Arctos are themselves tables, so to accurately
-represent the structure of the data, these inner tables can be saved as
-separate CSVs that are named according to which record they belong.
 
 ## Examples
 

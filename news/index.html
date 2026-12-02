@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ArctosR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/hrhwilliams/arctosr/blob/v0.1.4/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/hrhwilliams/arctosr/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -74,6 +74,11 @@
 <li>Add vignette demonstrating using ArctosR for downloading data to show the effects of Bergmann’s rule</li>
 <li>Add vignette demonstrating downloading Arctos data for use in ecological niche modeling</li>
 <li>Fix saving to CSV failing after expanding a column and then requesting more records</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="arctosr-020">ArctosR 0.2.0<a class="anchor" aria-label="anchor" href="#arctosr-020"></a></h2>
+<ul><li>Add <code>import_csv</code> for importing data from the Arctos reciprocal relationship portal</li>
+<li>CSVs now save in the same format as the portal. The new parameter <code>expand_json</code> to <code>save_response_csv</code>, which is true by default, allows users to toggle whether JSON-valued columns are saved as text or expanded into nested tables</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
